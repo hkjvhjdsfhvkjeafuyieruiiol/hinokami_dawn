@@ -1,0 +1,247 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Hinokami Kagura: The Dawn</title>
+<style>
+:root{
+  --blood-red:#8b0000;
+  --fire-orange:#ff6a00;
+}
+*{margin:0;padding:0;box-sizing:border-box;}
+body{background:black;overflow-x:hidden;font-family:serif;}
+.page{min-height:400vh;position:relative;background:linear-gradient(to bottom, black 0%, black 60%, var(--fire-orange) 100%);}
+.hero{position:relative;z-index:11;text-align:center;padding-top:80px;}
+.main-title{font-size:6.5rem;font-weight:800;color:var(--blood-red);letter-spacing:4px;}
+.sub-title{font-size:3.8rem;font-weight:700;color:var(--blood-red);margin-top:14px;}
+.subtitle_wrapper{position:relative;margin-top:30px;}
+.subtitle_line{width:220px;height:3px;margin:0 auto;background:linear-gradient(to right, transparent, white, transparent);filter:drop-shadow(0 0 12px white);}
+.summary_section{min-height:180vh;background:linear-gradient(to bottom, rgba(0,0,0,0.95) 2%, rgba(0,0,0,0.7) 99%);color:white;display:flex;flex-direction:column;align-items:center;padding:160px 20px;position:relative;z-index:9;}
+.summary_header_wrapper{text-align:center;margin-bottom:70px;}
+.summary_line{width:320px;height:4px;margin:18px auto;background:linear-gradient(to right, transparent, white, transparent);filter:drop-shadow(0 0 18px white);}
+.summary_header{font-size:180px;font-weight:900;display:inline-block;animation:sway 6s ease-in-out infinite;}
+@keyframes sway{0%{transform:translateX(0)}50%{transform:translateX(45px)}100%{transform:translateX(0)}}
+.bright_part{color:white}.fade_part{color:rgba(255,255,255,0.3)}
+.summary_text{max-width:1000px;font-size:20px;line-height:1.85;text-align:justify;color:#f0f0f0;}
+.content-space{height:100px;}
+.footer{position:relative;z-index:12;}
+.credits-bar{background:var(--blood-red);text-align:center;padding:22px;}
+.credits-bar p{color:black;font-weight:700;}
+.spark-layer{position:fixed;inset:0;z-index:10;pointer-events:none;}
+.spark{position:absolute;top:-40px;width:20px;height:20px;border-radius:50%;background:radial-gradient(circle,#fff6a0,#ffb300,#ff6a00);filter:drop-shadow(0 0 30px #ffb000);animation:fall linear forwards;}
+@keyframes fall{0%{transform:translateY(0);opacity:1}100%{transform:translateY(110vh);opacity:0}}
+.lantern-wrap{position:absolute;top:0;width:260px;z-index:10;}
+.left{left:30px}.right{right:30px;transform:scaleX(-1)}
+.lantern{position:absolute;background:linear-gradient(90deg,rgba(0,0,0,.3) 1px,transparent 1px),linear-gradient(rgba(0,0,0,.3) 1px,transparent 1px),radial-gradient(circle at 50% 60%,#fff2a0,#ffb000,#ff5a00);background-size:6px 6px,6px 6px,100% 100%;border-radius:12px;filter:drop-shadow(0 15px 35px rgba(0,0,0,.6)) drop-shadow(0 0 35px rgba(255,140,0,.8));animation:swayLantern 7s ease-in-out infinite;transform-origin:top center;}
+@keyframes swayLantern{0%{transform:rotate(0deg)}50%{transform:rotate(2deg)}100%{transform:rotate(0deg)}}
+.big{width:120px;height:180px;top:0}
+.medium{width:95px;height:145px;top:120px;left:40px}
+.small{width:70px;height:110px;top:240px;left:75px}
+
+/* Character Section */
+.character-section{min-height:100vh;padding:80px 20px;color:white;display:flex;flex-direction:column;align-items:center;z-index:9;position:relative;}
+.character-header{font-size:5rem;font-weight:800;margin-bottom:40px;color:var(--fire-orange);}
+.character-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:40px;width:90%;max-width:1200px;justify-items:center;}
+.character-card{background:#111;border-radius:12px;overflow:hidden;text-align:center;padding:10px;transition:0.3s;cursor:pointer;display:flex;flex-direction:column;align-items:center;}
+.character-card:hover{transform:scale(1.1);box-shadow:0 0 30px #ff6a00;}
+.character-card img{width:100%;height:250px;object-fit:cover;border-radius:8px;}
+.character-card h3{margin-top:12px;font-size:1.2rem;color:#fff;text-align:center;}
+.character-card .gradient-bg{height:6px;margin-top:6px;border-radius:4px;width:100%;}
+.big-moon{grid-column:1/-1;max-width:400px;margin:0 auto;}
+
+@media(max-width:768px){
+  .main-title{font-size:4.5rem}
+  .sub-title{font-size:2.8rem}
+  .summary_header{font-size:120px}
+  .summary_text{font-size:18px}
+  .character-card img{height:200px}
+}
+</style>
+</head>
+<body>
+<div class="page">
+<div class="spark-layer"></div>
+
+<div class="lantern-wrap left">
+  <div class="lantern big"></div>
+  <div class="lantern medium"></div>
+  <div class="lantern small"></div>
+</div>
+<div class="lantern-wrap right">
+  <div class="lantern big"></div>
+  <div class="lantern medium"></div>
+  <div class="lantern small"></div>
+</div>
+
+<section class="hero">
+  <h1 class="main-title">Hinokami Kagura</h1>
+  <h2 class="sub-title">The Dawn</h2>
+  <div class="subtitle_wrapper">
+    <div class="subtitle_line"></div>
+  </div>
+</section>
+
+<section class="summary_section">
+  <div class="summary_header_wrapper">
+    <div class="summary_line"></div>
+    <h1 class="summary_header"><span class="bright_part">Sum</span><span class="fade_part">mary</span></h1>
+    <div class="summary_line"></div>
+  </div>
+  <div class="summary_text">
+    <p>
+Tanjiro Kamado, a kind-hearted boy living in the mountains with his family, wakes up one morning to take coal to sell in the nearby town, leaving his home under the watch of his mother and siblings, but when he returns after spending the night at a neighbor’s house, he finds his family brutally slaughtered by a demon, with only his sister Nezuko alive—but she’s been transformed into a demon, her body tiny and fragile yet strangely human; devastated and determined, Tanjiro sets off on a perilous journey to find a cure, meeting the stoic Water Hashira-in-training Urokodaki, who trains him rigorously in Water Breathing, honing his sword skills, speed, and stamina while Tanjiro struggles to control his compassion toward demons he faces; after passing the grueling Final Selection, he encounters his first real challenge on Mount Natagumo, battling the terrifying Spider Demon family alongside allies like the cowardly but lightning-fast Zenitsu and the wild, instinct-driven Inosuke, learning teamwork, strategy, and the horrifying truth about the Twelve Kizuki; from there, Tanjiro and his friends descend into the Entertainment District, facing Upper Moon Six; later the Swordsmith Village, the loss of Rengoku, and finally the Infinity Castle where Muzan is defeated and Nezuko regains her humanity.
+    </p>
+  </div>
+</section>
+
+<section class="character-section">
+  <h2 class="character-header">Protagonists</h2>
+  <div class="character-grid">
+    <div class="character-card">
+      <img src="https://cdn.prod.website-files.com/6215709a2879ceb5988bb02e/622427b748fd5d9a034e3f5b_Tanjiro.png" alt="Tanjiro">
+      <h3>Tanjiro</h3>
+      <div class="gradient-bg" style="background:linear-gradient(180deg,#ff8c00,#ffd700);"></div>
+    </div>
+    <div class="character-card">
+      <img src="https://cdn.prod.website-files.com/6215709a2879ceb5988bb02e/621bc678af1a1a0626de6680_Nezuko.png" alt="Nezuko">
+      <h3>Nezuko</h3>
+      <div class="gradient-bg" style="background:linear-gradient(180deg,#f59abb,#b5227b);"></div>
+    </div>
+    <div class="character-card">
+      <img src="https://cdn.prod.website-files.com/6215709a2879ceb5988bb02e/621beffb64ee353ee4675bb9_Zenitsu.png" alt="Zenitsu">
+      <h3>Zenitsu</h3>
+      <div class="gradient-bg" style="background:linear-gradient(180deg,#fad86c,#ff8b13);"></div>
+    </div>
+    <div class="character-card">
+      <img src="https://cdn.prod.website-files.com/6215709a2879ceb5988bb02e/621bc62259ea7b55d32d2a8f_Inosuke.png" alt="Inosuke">
+      <h3>Inosuke</h3>
+      <div class="gradient-bg" style="background:linear-gradient(180deg,#dcffff,#00d7d7);"></div>
+    </div>
+  </div>
+</section>
+
+<section class="character-section">
+  <h2 class="character-header">Hashiras</h2>
+  <div class="character-grid">
+    <div class="character-card">
+      <img src="https://cdn.prod.website-files.com/6215709a2879ceb5988bb02e/621b84301126b63588f245ce_Rengoku.png" alt="Rengoku">
+      <h3>Rengoku</h3>
+      <div class="gradient-bg" style="background:linear-gradient(180deg,#eb6024,#ffb951);"></div>
+    </div>
+    <div class="character-card">
+      <img src="https://cdn.prod.website-files.com/6215709a2879ceb5988bb02e/621b8499e190fa77dd02ed3d_Tomioka.png" alt="Tomioka">
+      <h3>Tomioka</h3>
+      <div class="gradient-bg" style="background:linear-gradient(180deg,#09c5ff,#041b5f);"></div>
+    </div>
+    <div class="character-card">
+      <img src="https://cdn.prod.website-files.com/6215709a2879ceb5988bb02e/621b84d91a15cc5c7753a1e5_Sanemi.png" alt="Sanemi">
+      <h3>Sanemi</h3>
+      <div class="gradient-bg" style="background:linear-gradient(180deg,#10c684,#213934);"></div>
+    </div>
+    <div class="character-card">
+      <img src="https://cdn.prod.website-files.com/6215709a2879ceb5988bb02e/621b85d0abdb7b087bbd6dd8_Himejima.png" alt="Himejima">
+      <h3>Himejima</h3>
+      <div class="gradient-bg" style="background:linear-gradient(180deg,#c7bc2e,#1c1c1c);"></div>
+    </div>
+    <div class="character-card">
+      <img src="https://cdn.prod.website-files.com/6215709a2879ceb5988bb02e/621b867b5857fc2e8df3c1fe_Iguro.png" alt="Iguro">
+      <h3>Iguro</h3>
+      <div class="gradient-bg" style="background:linear-gradient(180deg,#256178,#0d2933);"></div>
+    </div>
+    <div class="character-card">
+      <img src="https://cdn.prod.website-files.com/6215709a2879ceb5988bb02e/621b86e273cac952dfb20cf6_Shinobu.png" alt="Shinobu">
+      <h3>Shinobu</h3>
+      <div class="gradient-bg" style="background:linear-gradient(180deg,#8a57ff,#ff6dc5);"></div>
+    </div>
+    <div class="character-card">
+      <img src="https://cdn.prod.website-files.com/6215709a2879ceb5988bb02e/621b87383c1f287bf5ff86ae_Tengen%20Uzui.png" alt="Uzui">
+      <h3>Uzui</h3>
+      <div class="gradient-bg" style="background:linear-gradient(180deg,#ffdc58,#cc9600);"></div>
+    </div>
+    <div class="character-card">
+      <img src="https://cdn.prod.website-files.com/6215709a2879ceb5988bb02e/621b87a722af26117bba1489_Kanroji.png" alt="Kanroji">
+      <h3>Kanroji</h3>
+      <div class="gradient-bg" style="background:linear-gradient(180deg,#f86ba4,#ff4e95);"></div>
+    </div>
+    <div class="character-card">
+      <img src="https://cdn.prod.website-files.com/6215709a2879ceb5988bb02e/621b892153d9ed67761bcdf6_Muichiro%20Tokito.png" alt="Tokito">
+      <h3>Tokito</h3>
+      <div class="gradient-bg" style="background:linear-gradient(180deg,#65fff0,#0a252b);"></div>
+    </div>
+  </div>
+</section>
+
+
+<section class="character-section">
+  <h2 class="character-header">Upper Moons</h2>
+  <div class="character-grid">
+    <div class="character-card">
+      <img src="https://cdn.prod.website-files.com/6215709a2879ceb5988bb02e/621bcba64c58054353ae65a3_Kokushibo.png" alt="Kokushibo">
+      <h3>Kokushibo</h3>
+      <div class="gradient-bg" style="background:linear-gradient(180deg,#60008e,#29003d);"></div>
+    </div>
+    <div class="character-card">
+      <img src="https://cdn.prod.website-files.com/6215709a2879ceb5988bb02e/621bd02f7f76fb3e65d794f2_Doma.png" alt="Doma">
+      <h3>Doma</h3>
+      <div class="gradient-bg" style="background:linear-gradient(180deg,#d70000,#601e20);"></div>
+    </div>
+    <div class="character-card">
+      <img src="https://cdn.prod.website-files.com/6215709a2879ceb5988bb02e/6216f979986f62433e908d1c_Akaza.png" alt="Akaza">
+      <h3>Akaza</h3>
+      <div class="gradient-bg" style="background:linear-gradient(180deg,#ce3dc2,#080e2b);"></div>
+    </div>
+    <div class="character-card">
+      <img src="https://cdn.prod.website-files.com/6215709a2879ceb5988bb02e/621eca4555e2c416ea1578db_Hantengu.png" alt="Hantengu">
+      <h3>Hantengu</h3>
+      <div class="gradient-bg" style="background:linear-gradient(180deg,#bfa055,#856c58);"></div>
+    </div>
+    <div class="character-card">
+      <img src="https://cdn.prod.website-files.com/6215709a2879ceb5988bb02e/621bce7db18d194ddec3452b_Daki.png" alt="Daki">
+      <h3>Daki</h3>
+      <div class="gradient-bg" style="background:linear-gradient(180deg,#ff7f7f,#aa0000);"></div>
+    </div>
+    <div class="character-card">
+      <img src="https://cdn.prod.website-files.com/6215709a2879ceb5988bb02e/6216f62f36a3938e8f3aa535_Gyutaro.png" alt="Gyutaro">
+      <h3>Gyutaro</h3>
+      <div class="gradient-bg" style="background:linear-gradient(180deg,#8b0000,#440000);"></div>
+    </div>
+    <div class="character-card">
+      <img src="https://cdn.prod.website-files.com/6215709a2879ceb5988bb02e/621bcd834bf03534fffd7d99_Gyokko.png" alt="Gyokko">
+      <h3>Gyokko</h3>
+      <div class="gradient-bg" style="background:linear-gradient(180deg,#0077aa,#003344);"></div>
+    </div>
+    <div class="character-card big-moon">
+      <img src="https://cdn.prod.website-files.com/6215709a2879ceb5988bb02e/621bc7777098dc607b59aac2_Muzan.png" alt="Muzan">
+      <h3>Muzan</h3>
+      <div class="gradient-bg" style="background:linear-gradient(180deg,#ff0000,#4b0000);"></div>
+    </div>
+  </div>
+</section>
+
+<footer class="footer">
+  <div class="credits-bar">
+    <p>The Dawn Has Been Won</p>
+    <p>Hand Crafted by Leonoid © 2026</p>
+  </div>
+</footer>
+</div>
+
+<script>
+const layer=document.querySelector('.spark-layer');
+const MAX=6;
+function spawnSpark(){
+  if(layer.children.length>=MAX) return;
+  const s=document.createElement('div');
+  s.className='spark';
+  s.style.left=Math.random()*100+'vw';
+  s.style.animationDuration=(12+Math.random()*6)+'s';
+  layer.appendChild(s);
+  s.addEventListener('animationend',()=>s.remove());
+}
+function loop(){spawnSpark();requestAnimationFrame(loop);}
+loop();
+</script>
+</body>
+</html>
+
+
